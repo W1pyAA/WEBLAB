@@ -1,53 +1,57 @@
 <!DOCTYPE html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Settings</title>
-    <style>
-  body {
-    background-color: #13c749; 
-    color: lightgreen; 
-  }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Налаштування</title>
 
-  a {
-    color: darkgreen; 
-  }
-</style>
+  <!-- Шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 
-  </head>
-  <body>
-    <h1>Settings</h1>
+  <!-- CSS -->
+  <link rel="stylesheet" href="resources/reset.css" />
+  <link rel="stylesheet" href="resources/styles.css" />
+</head>
+<body>
+  <main class="settings-page">
+    <nav class="breadcrumbs" style="margin: 24px 0 0 24px; font-size: 16px;">
+  <a href="settings.html" style="color:#781d49; text-decoration:none; font-weight:500;">Setting</a>
+</nav>
+    <h1 class="page-title">Налаштування</h1>
 
-    <div>
-      <p>All settings</p>
-      <p>Published</p>
-      <p>BTC</p>
-      <p>USDT</p>
-      <p>TON</p>
+    <nav class="settings-tabs">
+      <button class="tab active">All settings</button>
+      <button class="tab">Published</button>
+      <button class="tab">BTC</button>
+      <button class="tab">USDT</button>
+      <button class="tab">TON</button>
+    </nav>
+
+
+    <div class="settings-table">
+      <div class="table-header">
+        <span class="column-name">Setting name</span>
+        <span class="column-status">Status</span>
+      </div>
+
+      <div class="setting-row">
+        <a href="#" class="setting-name">Content</a>
+        <span class="setting-status draft">Draft</span>
+        <button class="delete-btn" aria-label="Видалити"></button>
+      </div>
+
+      <div class="setting-row">
+        <a href="#" class="setting-name">Content</a>
+        <span class="setting-status active">Active</span>
+        <button class="delete-btn" aria-label="Видалити"></button>
+      </div>
+
+      <div class="setting-row">
+        <a href="#" class="setting-name">Content</a>
+        <span class="setting-status draft">Draft</span>
+        <button class="delete-btn" aria-label="Видалити"></button>
+      </div>
     </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Setting name</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="#">Content</a></td>
-          <td>Draft <span>🗑</span></td>
-        </tr>
-        <tr>
-          <td><a href="#">Content</a></td>
-          <td>Active <span>🗑</span></td>
-        </tr>
-        <tr>
-          <td><a href="#">Content</a></td>
-          <td>Active <span>🗑</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </body>
-</html> це перша лабараторна
+  </main>
+</body>
+</html>

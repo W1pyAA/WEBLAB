@@ -1,0 +1,102 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  padding: 20px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: none;
+  background-color: #eee;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab.active {
+  background-color: #d4f4dd;
+  color: #2e7d32;
+}
+
+.settings-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  padding: 8px 16px;
+  background-color: #eaeaea;
+  border-radius: 6px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  background-color: #fff;
+  border-radius: 6px;
+}
+
+.setting-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.setting-status {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.setting-status.active {
+  background-color: #D4F4DD;
+  color: #2E7D32;
+}
+
+.setting-status.draft {
+  background-color: #F0F0F0;
+  color: #888;
+}
+
+/* ✅ Твоя правильна частина — смітник */
+.delete-btn {
+  width: 24px;
+  height: 24px;
+  background-image: url('trash-icon.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: none;
+  cursor: pointer;
+}
+
+/* ✅ Додано: олівець з таким самим стилем */
+.edit-btn {
+  width: 24px;
+  height: 24px;
+  background-image: url('edit-icon.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: none;
+  cursor: pointer;
+}
