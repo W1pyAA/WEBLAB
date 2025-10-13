@@ -1,0 +1,244 @@
+@import 'variables';
+@import 'mixin';
+
+body {
+  font-family: $main-font;
+  background: $background-color;
+  color: $text-color;
+  margin: 0;
+  padding: 20px;
+
+  .settings-page {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .breadcrumbs {
+      margin: 24px 0 0 24px;
+      font-size: 16px;
+      
+      a {
+        color: #781d49;
+        text-decoration: none;
+        font-weight: 500;
+      }
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+      letter-spacing: -0.2px;
+      margin: 24px 0 0 24px;
+    }
+
+    .settings-tabs {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0 0 24px;
+
+      .tab {
+        padding: 8px 16px;
+        border: none;
+        background-color: #eee;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+        font-family: inherit;
+
+        &.active {
+          background-color: $secondary-color;
+          color: #2e7d32;
+        }
+      }
+    }
+
+    .settings-table {
+      background: #fff;
+      @include bordered(#ddd, 1px);
+      @include shadowed();
+      padding: 12px;
+      margin: 20px 0 0 24px;
+      max-width: 900px;
+
+      .table-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        padding: 8px 16px;
+        background-color: #eaeaea;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+
+      .setting-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid #ddd;
+        background-color: #fff;
+        border-radius: 6px;
+
+        .setting-name {
+          font-size: 16px;
+          font-weight: 500;
+          color: #333;
+        }
+
+        .setting-status {
+          padding: 4px 10px;
+          border-radius: 4px;
+          font-weight: 600;
+          font-size: 14px;
+
+          &.active {
+            background-color: $secondary-color;
+            color: #2e7d32;
+          }
+
+          &.draft {
+            background-color: #f0f0f0;
+            color: #888;
+          }
+        }
+
+        .delete-btn {
+          width: 20px;
+          height: 20px;
+          background-image: url('trash-icon.svg');
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-position: center;
+          border: none;
+          cursor: pointer;
+          background-color: transparent;
+        }
+      }
+    }
+
+    .input-wrapper {
+      background: #fff;
+      @include bordered(#ddd, 1px);
+      @include shadowed();
+      padding: 20px;
+      margin: 24px 0 0 24px;
+      max-width: 900px;
+
+      .title {
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 450;
+      }
+
+      .input-title {
+        padding: 6px 12px;
+        border: 1px solid #8a8a8a;
+        border-radius: 8px;
+        background-color: #fdfdfd;
+        width: 100%;
+        font-family: inherit;
+        font-size: inherit;
+      }
+    }
+
+    .header-actions {
+      margin: 24px 0 0 24px;
+      display: flex;
+      gap: 12px;
+
+      .discard-btn {
+        @include button-style(#fff, #303030);
+        box-shadow: inset 0 -1px 0 #b5b5b5, 
+                    inset -1px 0 0 #e3e3e3,
+                    inset 1px 0 0 #e3e3e3, 
+                    inset 0 1px 0 #e3e3e3;
+      }
+
+      .save-btn, .create-btn {
+        @include button-style(#303030, #fff);
+        box-shadow: inset 0 1px 2px rgba(255,255,255,0.4),
+                    0 2px 4px rgba(0,0,0,0.3),
+                    0 6px 12px rgba(0,0,0,0.2);
+
+        &:hover {
+          background-color: #0d0d0d;
+        }
+
+        &:disabled {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .settings-empty {
+      background: #fff;
+      @include bordered(#ddd, 1px);
+      @include shadowed();
+      border-radius: 12px;
+      padding: 40px 16px 64px;
+      text-align: center;
+      margin: 24px 0 0 24px;
+      max-width: 900px;
+
+      .empty-image {
+        width: 148px;
+        margin-bottom: 27px;
+      }
+
+      .empty-message {
+        font-size: 14px;
+        font-weight: 650;
+        margin-bottom: 6px;
+        font-style: italic;
+        color: #888;
+      }
+    }
+  }
+}
+
+// Адаптивність
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+
+    .settings-page {
+      .breadcrumbs,
+      .page-title,
+      .settings-tabs,
+      .settings-table,
+      .input-wrapper,
+      .header-actions,
+      .settings-empty {
+        margin-left: 12px;
+        margin-right: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 4px;
+
+    .settings-page {
+      .breadcrumbs,
+      .page-title,
+      .settings-tabs,
+      .settings-table,
+      .input-wrapper,
+      .header-actions,
+      .settings-empty {
+        margin-left: 8px;
+        margin-right: 8px;
+      }
+
+      .settings-tabs {
+        flex-wrap: wrap;
+      }
+
+      .header-actions {
+        flex-wrap: wrap;
+      }
+    }
+  }
+}

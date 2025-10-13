@@ -1,0 +1,30 @@
+@import 'variables';
+
+// Міксин для границі
+@mixin bordered($color: #ddd, $width: 1px) {
+  border: $width solid $color;
+  border-radius: $border-radius;
+}
+
+// Міксин для тіні
+@mixin shadowed($shadow: $box-shadow) {
+  box-shadow: $shadow;
+}
+
+// Міксин для адаптивного шрифту
+@mixin responsive-font($min, $max) {
+  font-size: clamp(#{$min}px, 2vw, #{$max}px);
+}
+
+// Міксин для кнопок (новий)
+@mixin button-style($bg-color, $text-color: #fff) {
+  background-color: $bg-color;
+  color: $text-color;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color $transition;
+}
