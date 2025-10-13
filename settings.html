@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting Name</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="resources/reset.css" />
+  <link rel="stylesheet" href="resources/styles.css" />
+  <style>
+    .breadcrumbs {
+      margin: 32px 0 0 32px;
+      font-size: 16px;
+      display: flex;
+      gap: 8px;
+      color: #2e7d32;
+    }
+    .breadcrumbs a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .breadcrumbs span {
+      color: #888;
+    }
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .header-section {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 32px auto 24px auto;
+    }
+    .page-heading {
+      margin: 0;
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-link {
+      text-decoration: none;
+      color: inherit;
+      display: inline-block;
+    }
+    .content-section {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 32px auto;
+      box-sizing: border-box;
+    }
+    .empty-state {
+      width: 100%;
+      max-width: 700px;
+      margin: 32px auto;
+      text-align: center;
+    }
+    @media (max-width: 950px) {
+      .content-section {
+        min-width: unset;
+        max-width: 98vw;
+      }
+      .header-section {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    @media (max-width: 768px) {
+      .breadcrumbs {
+        margin: 20px 0 0 20px;
+        font-size: 14px;
+      }
+      .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumbs">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span>Setting Name</span>
+    <span>/</span>
+    <a href="formulas.html">Formula Name</a>
+  </nav>
+
+  <!-- Main Content Container -->
+  <div class="page-container">
+    <!-- Page Header with Actions -->
+    <div class="header-section">
+      <h1 class="page-title page-heading">Setting Name</h1>
+      <div class="header-actions">
+        <button class="discard-btn">Discard</button>
+        <button class="save-btn">Save</button>
+        <a href="formulas.html" class="create-btn btn-link">Create Formula</a>
+      </div>
+    </div>
+
+    <!-- Input Field Section -->
+    <div class="input-wrapper content-section">
+      <label class="title" for="setting-name">Enter setting name</label>
+      <input type="text" id="setting-name" class="input-title" placeholder="My formula setup" />
+    </div>
+
+    <!-- Empty State Section -->
+    <section class="settings-empty empty-state">
+      <img src="resources/empty-settings.svg" alt="No formulas yet" class="empty-image" />
+      <p class="empty-message">Oopsie, seems that you have no formulas yet. Create your first formula!</p>
+      <a href="formulas.html" class="create-btn btn-link">+ Create Formula</a>
+    </section>
+
+    <!-- Formulas List Section -->
+    <section class="settings-list content-section">
+      <h2 class="section-title">Formulas</h2>
+      <div class="settings-item">
+        <span>BTC increase each 2 sec for T-Shirts</span>
+        <div class="icons-wrapper">
+          <button class="edit-btn" aria-label="Edit"></button>
+          <button class="delete-btn" aria-label="Delete"></button>
+        </div>
+      </div>
+      <div class="settings-item">
+        <span>BTC decrease each 2 sec for T-Shirts</span>
+        <div class="icons-wrapper">
+          <button class="edit-btn" aria-label="Edit"></button>
+          <button class="delete-btn" aria-label="Delete"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

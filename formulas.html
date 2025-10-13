@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Formula Settings</title>
+  <link rel="stylesheet" href="resources/styles.css">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    .layout-container {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      width: 100%;
+    }
+    
+    .left-panel {
+      flex: 1;
+    }
+    
+    .right-panel {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    
+    .crypto-list, .collections-list, .products-list {
+      max-height: 180px;
+      overflow: auto;
+      margin-bottom: 16px;
+      border: 1px solid #e3e3e3;
+      border-radius: 6px;
+    }
+    
+    .product-variant {
+      padding-left: 36px;
+    }
+    
+    .formula-help {
+      cursor: help;
+      margin-left: 4px;
+    }
+    
+    .search-field {
+      margin-bottom: 10px;
+    }
+    
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    
+    .full-width-btn {
+      width: 100%;
+    }
+    
+    .item-with-icon {
+      display: flex;
+      align-items: center;
+    }
+    
+    .item-icon {
+      width: 20px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="breadcrumbs">
+    <a href="index.html">Головна</a>
+    <span>/</span>
+    <a href="settings.html">Налаштування</a>
+    <span>/</span>
+    <a href="formulas.html">Формули</a>
+  </nav>
+
+  <div class="container layout-container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="framed-box">
+        <div class="section-title" style="margin-bottom: 10px;">
+          Formula settings <span class="formula-help" title="Налаштування формули">&#9432;</span>
+        </div>
+        
+        <div class="title">Formula</div>
+        <input class="input-title" type="text" value="x - y">
+        <div style="font-size:13px; color:#888; margin-bottom:10px;">
+          X - cryptocurrency price, Y - product price
+        </div>
+        
+        <div class="title">Frequency</div>
+        <input class="input-title" type="text" value="1000">
+        <div style="font-size:13px; color:#888; margin-bottom:16px;">
+          Cryptocurrency price update frequency. In milliseconds (like 1000ms = 1s)
+        </div>
+        
+        <input class="input-title search-field" type="text" placeholder="Search">
+        
+        <div class="crypto-list">
+          <div class="settings-item">
+            <span class="item-with-icon">
+              <img src="resources/thumbnail.svg" class="item-icon">Bitcoin
+            </span>
+          </div>
+          <div class="settings-item">
+            <span class="item-with-icon">
+              <img src="resources/thumbnail.svg" class="item-icon">Ethereum
+            </span>
+          </div>
+          <div class="settings-item">
+            <span class="item-with-icon">
+              <img src="resources/thumbnail.svg" class="item-icon">Ripple
+            </span>
+          </div>
+          <div class="settings-item">
+            <span class="item-with-icon">
+              <img src="resources/thumbnail.svg" class="item-icon">Litecoin
+            </span>
+          </div>
+        </div>
+        
+        <button class="create-btn full-width-btn">Save</button>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <!-- Collections Section -->
+      <div class="framed-box">
+        <div class="section-title" style="margin-bottom: 10px;">Add collections</div>
+        
+        <input class="input-title search-field" type="text" placeholder="Search">
+        
+        <div class="collections-list">
+          <div class="settings-item">
+            <div class="item-with-icon">
+              <input type="checkbox" checked style="margin-right:8px;">
+              <img src="resources/thumbnail.svg" class="item-icon">Collection 1
+            </div>
+          </div>
+          <div class="settings-item">
+            <div class="item-with-icon">
+              <input type="checkbox" style="margin-right:8px;">
+              <img src="resources/thumbnail.svg" class="item-icon">Collection 2
+            </div>
+          </div>
+          <div class="settings-item">
+            <div class="item-with-icon">
+              <input type="checkbox" checked style="margin-right:8px;">
+              <img src="resources/thumbnail.svg" class="item-icon">Collection 3
+            </div>
+          </div>
+        </div>
+        
+        <div class="actions-row">
+          <button class="discard-btn">Cancel</button>
+          <button class="create-btn">Save</button>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <div class="framed-box">
+        <div class="section-title" style="margin-bottom: 10px;">Add products</div>
+        
+        <input class="input-title search-field" type="text" placeholder="Search">
+        
+        <div class="products-list">
+          <!-- Product 1 Group -->
+          <div>
+            <div class="settings-item">
+              <div class="item-with-icon">
+                <input type="checkbox" checked style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Product 1
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" checked style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 1
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" checked style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 2
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" checked style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 3
+              </div>
+            </div>
+          </div>
+          
+          <!-- Product 2 Group -->
+          <div>
+            <div class="settings-item">
+              <div class="item-with-icon">
+                <input type="checkbox" style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Product 2
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 1
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 2
+              </div>
+            </div>
+            <div class="settings-item product-variant">
+              <div class="item-with-icon">
+                <input type="checkbox" style="margin-right:8px;">
+                <img src="resources/thumbnail.svg" class="item-icon">Variant 3
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="actions-row">
+          <button class="discard-btn">Cancel</button>
+          <button class="create-btn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

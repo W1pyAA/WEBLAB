@@ -1,16 +1,126 @@
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #f9f9f9;
-  color: #333;
+  background-color: #f1f1f1;
+  color: #303030;
+  margin: 0;
   padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+/* Header & Navigation */
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.header-actions {
+  position: relative;
+  margin-bottom: 12px;
 }
 
 .page-title {
   font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 20px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  margin-bottom: 12px;
 }
 
+.top-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+/* Input Section */
+.framed-box {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.input-wrapper {
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 36px;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 450;
+}
+
+.input-title {
+  padding: 6px 12px;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Buttons */
+.discard-btn,
+.save-btn,
+.create-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.discard-btn {
+  background-color: #fff;
+  box-shadow: inset 0 -1px 0 #b5b5b5, 
+              inset -1px 0 0 #e3e3e3,
+              inset 1px 0 0 #e3e3e3, 
+              inset 0 1px 0 #e3e3e3;
+  color: #303030;
+}
+
+.save-btn,
+.create-btn {
+  background-color: #303030;
+  color: #fff !important;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4),
+              0 2px 4px rgba(0,0,0,0.3),
+              0 6px 12px rgba(0,0,0,0.2);
+  transition: background-color 200ms ease;
+}
+
+.save-btn:hover,
+.create-btn:hover {
+  background-color: #0d0d0d;
+}
+
+.save-btn:disabled,
+.create-btn:disabled {
+  opacity: 0.6;
+}
+
+/* Tabs */
 .settings-tabs {
   display: flex;
   gap: 12px;
@@ -24,11 +134,49 @@ body {
   border-radius: 4px;
   cursor: pointer;
   font-weight: 500;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .tab.active {
   background-color: #d4f4dd;
   color: #2e7d32;
+}
+
+/* Empty State */
+.settings-empty {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 40px 16px 64px;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.empty-image {
+  width: 148px;
+  margin-bottom: 27px;
+}
+
+.empty-message {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+  font-style: italic;
+  color: #888;
+}
+
+/* Settings List & Table */
+.settings-list {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 650;
+  margin-bottom: 12px;
 }
 
 .settings-table {
@@ -56,12 +204,29 @@ body {
   border-radius: 6px;
 }
 
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid #e3e3e3;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.settings-item:first-child {
+  border-top: none;
+}
+
 .setting-name {
   font-size: 16px;
   font-weight: 500;
   color: #333;
 }
 
+/* Status Labels */
 .setting-status {
   padding: 4px 10px;
   border-radius: 4px;
@@ -79,24 +244,28 @@ body {
   color: #888;
 }
 
-/* ✅ Твоя правильна частина — смітник */
-.delete-btn {
-  width: 24px;
-  height: 24px;
-  background-image: url('trash-icon.svg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  border: none;
-  cursor: pointer;
+/* Icons */
+.icons-wrapper {
+  display: flex;
+  gap: 30px;
 }
 
-/* ✅ Додано: олівець з таким самим стилем */
-.edit-btn {
-  width: 24px;
-  height: 24px;
-  background-image: url('edit-icon.svg');
+.edit-btn,
+.delete-btn {
+  width: 20px;
+  height: 20px;
   background-size: cover;
   background-repeat: no-repeat;
+  background-position: center;
   border: none;
   cursor: pointer;
+  background-color: transparent;
+}
+
+.edit-btn {
+  background-image: url('edit-icon.svg');
+}
+
+.delete-btn {
+  background-image: url('trash-icon.svg');
 }
