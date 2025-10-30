@@ -4,55 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Налаштування</title>
-
- 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-
-  
   <link rel="stylesheet" href="resources/reset.css" />
   <link rel="stylesheet" href="resources/styles.css" />
+  <style>
+    body { background: #f5f5f5; font-family: 'Inter', Arial, sans-serif; }
+    .settings-page { max-width: 1400px; margin: 32px auto; background: #f5f5f5; border-radius: 12px; padding: 32px 24px; }
+    .settings-table { width: 100%; margin-top: 24px; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .table-header, .setting-row { display: flex; align-items: center; padding: 0 24px; }
+    .table-header { font-weight: 600; color: #888; font-size: 16px; height: 48px; border-bottom: 1px solid #eee; }
+    .setting-row { height: 56px; border-bottom: 1px solid #f2f2f2; }
+    .setting-row:last-child { border-bottom: none; }
+    .column-name { flex: 2; }
+    .column-status { flex: 1; }
+    .setting-name { flex: 2; color: #3498db; text-decoration: none; font-weight: 500; }
+    .setting-status { flex: 1; }
+    .setting-status.active { color: #2ecc71; background: #eafaf1; padding: 2px 12px; border-radius: 8px; font-size: 14px; }
+    .setting-status.draft { color: #888; background: #f2f2f2; padding: 2px 12px; border-radius: 8px; font-size: 14px; }
+    .delete-btn { background: none; border: none; color: #e74c3c; font-size: 20px; cursor: pointer; }
+    .create-btn { padding: 8px 20px; background: #222; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .settings-tabs { display: flex; gap: 24px; margin: 32px 0 0 0; }
+    .tab { background: none; border: none; font-size: 16px; color: #222; padding: 8px 0; cursor: pointer; border-bottom: 2px solid transparent; }
+    .tab.active { color: #3498db; border-bottom: 2px solid #2ecc71; font-weight: 600; }
+    .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0; }
+    .empty-state img { width: 120px; margin-bottom: 16px; }
+    .hidden { display: none; }
+    @media (max-width: 700px) {
+      .settings-page { padding: 8px 2px; }
+      .settings-table, .table-header, .setting-row { padding: 0 4px; }
+    }
+  </style>
 </head>
 <body>
   <main class="settings-page">
     <nav class="breadcrumbs" style="margin: 24px 0 0 24px; font-size: 16px;">
-  <a href="settings.html" style="color:#781d49; text-decoration:none; font-weight:500;">Setting</a>
-</nav>
-    <h1 class="page-title">Налаштування</h1>
-
-    <nav class="settings-tabs">
-      <button class="tab active">All settings</button>
-      <button class="tab">Published</button>
-      <button class="tab">BTC</button>
-      <button class="tab">USDT</button>
-      <button class="tab">TON</button>
+      <a href="settings.html" style="color:#781d49; text-decoration:none; font-weight:500;">Setting</a>
     </nav>
-
-
-    <div class="settings-table">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h1 class="page-title">Налаштування</h1>
+      <button id="createSettingBtn" class="create-btn">Create setting</button>
+    </div>
+    <nav class="settings-tabs">
+      <button class="tab" data-tab="all">All settings</button>
+      <button class="tab" data-tab="published">Published</button>
+      <button class="tab" data-tab="BTC">BTC</button>
+      <button class="tab" data-tab="USDT">USDT</button>
+      <button class="tab" data-tab="TON">TON</button>
+    </nav>
+    <div class="settings-table" id="settingsTable">
       <div class="table-header">
         <span class="column-name">Setting name</span>
         <span class="column-status">Status</span>
+        <span style="width:40px;"></span>
       </div>
-
-      <div class="setting-row">
-        <a href="#" class="setting-name">Content</a>
-        <span class="setting-status draft">Draft</span>
-        <button class="delete-btn" aria-label="Видалити"></button>
-      </div>
-
-      <div class="setting-row">
-        <a href="#" class="setting-name">Content</a>
-        <span class="setting-status active">Active</span>
-        <button class="delete-btn" aria-label="Видалити"></button>
-      </div>
-
-      <div class="setting-row">
-        <a href="#" class="setting-name">Content</a>
-        <span class="setting-status draft">Draft</span>
-        <button class="delete-btn" aria-label="Видалити"></button>
+      <!-- Шаблон для JS -->
+      <div class="setting-row template hidden">
+        <a href="#" class="setting-name"></a>
+        <span class="setting-status"></span>
+        <button class="delete-btn" aria-label="Видалити">🗑</button>
       </div>
     </div>
+
+    <div class="empty-state hidden" id="emptyState">
+      <img src="resources/empty-setting.svg" alt="No settings yet" />
+      <p><b>Oopsie, seems that you have no settings yet</b><br>Create your first setting!</p>
+      <button class="create-btn" onclick="createSetting()">+</button>
+    </div>
+
   </main>
+
+  <script src="settings.js"></script>
 </body>
 </html>
-
